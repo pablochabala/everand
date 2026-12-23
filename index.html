@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everand Engineering Solutions</title>
+<meta name="claude:search" content="Website for a construction and engineering company. It opens on a full-screen photo of a tower crane over a concrete frame with a bold condensed headline, then shows services as photo cards, before-and-after project sliders, a blueprint-blue 3D animation where a crane raises a building stage by stage with a synced timeline, a four-step process and a quote form that sends by email or WhatsApp. Swiss grid layout in slate grey with safety orange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- design tokens (ui-ux-pro-max: Construction/Architecture) ---------- */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8fafc,#0b1220);--ink:light-dark(#0f172a,#e2e8f0);--body:light-dark(#334155,#cbd5e1);--mute:light-dark(#475569,#94a3b8);
+--card:light-dark(#ffffff,#111a2b);--line:light-dark(#e2e8f0,#1e293b);--soft:light-dark(#eef2f6,#0f1829);
+--acc:#ea580c;--on-acc:#000;--acct:light-dark(#c2410c,#fb923c);
+--slate:#0f172a;--night:#0b1220;--bp:#0d2340;--bpl:#5b8cc7;
+--disp:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--sans:"Source Sans 3",system-ui,sans-serif;
+--ease:cubic-bezier(.2,.7,.2,1);--t-fast:180ms;--t-med:320ms}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--body);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{color:var(--ink);margin:0;font-weight:700;line-height:1.05;text-wrap:balance}
+h1,h2,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.01em}
+h2{font-size:clamp(44px,6vw,72px);line-height:.95}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+ul,ol{margin:0;padding:0;list-style:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.label{display:inline-block;font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--acct)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--acc);color:#000;padding:12px 16px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- buttons ---------- */
+.btn{--b:var(--acc);--f:var(--on-acc);--h:var(--slate);--hf:#fff;position:relative;isolation:isolate;display:inline-flex;align-items:stretch;min-height:56px;border:0;padding:0;background:var(--b);color:var(--f);font:700 15px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);transition:color var(--t-med) var(--ease);touch-action:manipulation}
+.btn>span{display:flex;align-items:center;justify-content:center;flex:1;padding:0 26px}
+.btn>i{display:grid;place-items:center;width:56px;background:#0000001f;transition:background var(--t-med) var(--ease)}
+.btn>i svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform var(--t-med) var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--h);transform:scaleX(0);transform-origin:left;transition:transform var(--t-med) var(--ease)}
+.btn:hover,.btn:focus-visible{color:var(--hf)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1)}
+.btn:hover>i svg,.btn:focus-visible>i svg{transform:translateX(4px)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{--b:#ffffff14;--f:#fff;--h:#fff;--hf:var(--slate);box-shadow:inset 0 0 0 2px #ffffffcc;backdrop-filter:blur(6px)}
+.btn.ghost>i{background:#ffffff1a}
+.btn.dark{--b:var(--slate);--f:#fff;--h:var(--acc);--hf:#000}
+.btn[disabled]{opacity:.5;cursor:progress}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:40;color:#fff;transition:background var(--t-med),box-shadow var(--t-med)}
+header.solid{background:#0b1220f2;backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff14}
+header .wrap{display:flex;align-items:center;gap:24px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;margin-right:auto}
+.logo b{display:block;font:400 26px/1 var(--disp);letter-spacing:.04em}
+.logo small{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:3px}
+.nav{display:flex;gap:4px}
+.nav a{padding:12px 12px;font-weight:600;font-size:15px;text-decoration:none;position:relative}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--acc);transform:scaleX(0);transition:transform var(--t-fast) var(--ease)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+header .btn{min-height:46px}
+header .btn>span{padding:0 18px;font-size:13px}
+header .btn>i{width:46px}
+.mb{display:none;width:48px;height:48px;border:0;background:none;color:#fff;cursor:pointer;place-items:center}
+@media(max-width:960px){.nav,header .btn{display:none}.mb{display:grid}}
+#menu{position:fixed;inset:0;z-index:50;background:var(--night);color:#fff;padding:96px 24px 32px;display:grid;align-content:start;gap:4px;opacity:0;visibility:hidden;transition:opacity var(--t-med),visibility var(--t-med)}
+#menu.open{opacity:1;visibility:visible}
+#menu a.m{font:400 clamp(44px,12vw,72px)/1.05 var(--disp);text-decoration:none;padding:4px 0;border-bottom:1px solid #ffffff14}
+#menu .x{position:absolute;top:14px;right:16px;display:grid}
+#menu .btn{margin-top:28px;justify-self:start}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;color:#fff;background:var(--night);overflow:hidden}
+.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform-origin:65% 25%;animation:kb 30s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.14) translate(-2%,1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0b1220f0 0,#0b1220b3 42%,#0b122033 75%),linear-gradient(#0b122099,#0b122000 30%,#0b122000 60%,#0b1220e6)}
+.hero .in{position:relative;z-index:2;align-self:center;padding-top:110px;padding-bottom:48px;display:grid;gap:24px;justify-items:start;max-width:1240px;width:100%;margin:0 auto}
+.hero .label{color:#fdba74}
+.hero h1{color:#fff;font-size:clamp(60px,9vw,132px);line-height:.9;max-width:11ch;text-shadow:0 2px 24px #0b122080}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{max-width:34em;font-size:clamp(17px,1.5vw,19px);color:#e2e8f0}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.strip{position:relative;z-index:2;border-top:1px solid #ffffff26;background:#0b122099;backdrop-filter:blur(8px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip a{display:flex;align-items:center;gap:14px;padding:20px 20px 20px 0;text-decoration:none;min-height:76px;transition:color var(--t-fast)}
+.strip a+a{padding-left:20px;border-left:1px solid #ffffff1f}
+.strip a:hover{color:#fdba74}
+.strip svg{color:var(--acc)}
+.strip b{display:block;font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:4px}
+.strip span{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){.strip .wrap{grid-template-columns:minmax(0,1fr)}.strip a+a{padding-left:0;border-left:0;border-top:1px solid #ffffff1f}.strip a{min-height:60px;padding:14px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .ph{animation:none}*,*::before{transition-duration:1ms!important}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(72px,10vw,120px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:48px}
+.head .label{grid-column:1/-1}
+.head p{max-width:34em}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1080px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
+.svc article{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
+.svc article:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px #0f172a59}
+.svc figure{margin:0;aspect-ratio:4/3;overflow:hidden;position:relative}
+.svc figure img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease)}
+.svc article:hover img{transform:scale(1.06)}
+.svc .bd{padding:22px 22px 24px;display:grid;gap:14px;flex:1;align-content:start}
+.svc .ic{width:44px;height:44px;display:grid;place-items:center;background:var(--acc);color:#000;margin-top:-44px;position:relative}
+.svc li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.45}
+.svc li svg{width:18px;height:18px;color:var(--acct);margin-top:3px}
+
+.work{background:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.pc{display:grid;gap:14px}
+.pc .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pc p{color:var(--mute);font-size:16px}
+.ba{--p:50%;position:relative;aspect-ratio:3/2;overflow:hidden;background:#cbd5e1;user-select:none;touch-action:pan-y}
+.ba>div{position:absolute;inset:0}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba .bf{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 12px #0006}
+.ba .kn{position:absolute;top:50%;left:var(--p);width:52px;height:52px;transform:translate(-50%,-50%);background:var(--acc);color:#000;display:grid;place-items:center;pointer-events:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:transform var(--t-fast)}
+.ba:active .kn{transform:translate(-50%,-50%) scale(1.08)}
+.ba .tag{position:absolute;top:14px;padding:6px 10px;font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.ba .tag.l{left:14px;background:#0f172ad9;color:#fff}.ba .tag.r{right:14px;background:#fff;color:#0f172a}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.ba:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:3px}
+.hint{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:28px}
+
+/* ---------- blueprint 3D ---------- */
+.bp{background:var(--bp);color:#cfe0f5;background-image:linear-gradient(#5b8cc71f 1px,transparent 1px),linear-gradient(90deg,#5b8cc71f 1px,transparent 1px);background-size:32px 32px}
+.bp .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+@media(max-width:960px){.bp .wrap{grid-template-columns:minmax(0,1fr)}}
+.bp h2{color:#fff}
+.bp .label{color:#fdba74}
+.bp .txt{display:grid;gap:22px;align-content:start}
+.stages{display:grid;gap:0;margin-top:8px;counter-reset:s}
+.stages li{position:relative;padding:14px 0 14px 22px;border-left:2px solid #5b8cc740;transition:color var(--t-med)}
+.stages li::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--f,0%);background:var(--acc)}
+.stages b{display:block;color:#fff;font-size:18px}
+.stages span{font-size:15px;color:#9fb8d6}
+.stages li.on b{color:#fdba74}
+.view{position:relative;aspect-ratio:4/3;min-height:340px;border:1px solid #5b8cc759;background:#0b1d36}
+.view::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px #0b1d36}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .5s}
+.view .pp{position:absolute;right:12px;bottom:12px;z-index:1;width:48px;height:48px;border:1px solid #5b8cc799;background:#0d2340cc;color:#fff;display:grid;place-items:center;cursor:pointer}
+.view .pp:hover{background:var(--acc);color:#000}
+.view .corner{position:absolute;left:12px;top:10px;z-index:1;font:700 12px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#9fb8d6}
+.no3d .view{display:none}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.steps::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;background:var(--line)}
+.steps li{position:relative;display:grid;gap:12px;align-content:start}
+.steps .n{width:56px;height:56px;display:grid;place-items:center;background:var(--bg);border:2px solid var(--acc);color:var(--ink);font:400 30px/1 var(--disp);position:relative}
+.steps li:last-child .n{background:var(--acc);color:#000}
+.steps p{color:var(--mute);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto}.steps li{grid-template-columns:56px minmax(0,1fr);column-gap:20px}.steps li .n{grid-row:span 2}}
+
+/* ---------- contact ---------- */
+.contact{background:var(--slate);color:#cbd5e1}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px}
+@media(max-width:960px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact h2{color:#fff;font-size:clamp(52px,7vw,92px)}
+.contact .txt{display:grid;gap:22px;align-content:start}
+.ways{display:grid;margin-top:12px}
+.ways a{display:flex;align-items:center;gap:16px;padding:18px 0;border-top:1px solid #ffffff1f;text-decoration:none;min-height:64px}
+.ways a:last-child{border-bottom:1px solid #ffffff1f}
+.ways a:hover span{color:#fdba74}
+.ways .ic{width:44px;height:44px;display:grid;place-items:center;background:#ffffff0f;color:var(--acc)}
+.ways b{display:block;font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:5px}
+.ways span{font-size:clamp(17px,1.8vw,20px);font-weight:600;color:#fff;overflow-wrap:anywhere;transition:color var(--t-fast)}
+form{background:var(--card);color:var(--body);padding:clamp(24px,4vw,40px);display:grid;gap:20px;align-content:start;border-top:4px solid var(--acc)}
+form h3{font:400 34px/1 var(--disp);letter-spacing:.02em}
+.f{display:grid;gap:6px}
+.f label{font-weight:700;font-size:15px;color:var(--ink)}
+.f label i{color:var(--acct);font-style:normal}
+input,select,textarea{font:16px/1.4 var(--sans);padding:12px 14px;border:1.5px solid light-dark(#cbd5e1,#334155);border-radius:0;background:var(--bg);color:var(--ink);min-height:50px;width:100%;transition:border-color var(--t-fast)}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px #ea580c40}
+textarea{min-height:130px;resize:vertical}
+.f[data-err] input,.f[data-err] textarea{border-color:#dc2626}
+.err{font-size:14px;color:light-dark(#b91c1c,#f87171);display:none;align-items:center;gap:6px}
+.f[data-err] .err{display:flex}
+.help{font-size:14px;color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.row .btn>span{padding:0 16px}
+#status{padding:14px 16px;background:light-dark(#fff7ed,#1f1309);border-left:4px solid var(--acc);font-size:15px;color:var(--ink)}
+#status:empty{display:none}
+footer{background:#060b14;color:#94a3b8;padding:48px 0 28px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+footer h4{margin:0 0 12px;color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+footer a{text-decoration:none;display:inline-block;padding:4px 0}
+footer a:hover{color:#fdba74}
+footer .base{grid-column:1/-1;border-top:1px solid #ffffff14;padding-top:20px;font-size:14px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- scroll reveal ---------- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 700ms var(--ease),transform 700ms var(--ease);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="crane" viewBox="0 0 24 24"><path d="M6 21V4M6 4h14M6 4 3 7h3M17 4v5M15 9h4v3h-4zM3 21h8M6 8l4-4M6 12l4-4M6 16l4-4"/></symbol>
+  <symbol id="beam" viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M7 6v12M17 6v12M7 12h10"/></symbol>
+  <symbol id="ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+  <symbol id="drag" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+
+<header id="hdr"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Everand Engineering Solutions Limited, home">
+    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#ea580c"/><path d="M12 10h19v4.5H17v4.2h12v4.3H17v4.5h14V32H12z" fill="#0f172a"/></svg>
+    <span><b>EVERAND</b><small>Engineering Solutions Ltd</small></span>
+  </a>
+  <nav class="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Projects</a><a href="#build">How we build</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact"><span>Get a quote</span><i aria-hidden="true"><svg><use href="#arrow"/></svg></i></a>
+  <button class="mb" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="i"><use href="#menu"/></svg></button>
+</div></header>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="mb x" id="mx" aria-label="Close menu"><svg class="i"><use href="#close"/></svg></button>
+  <a class="m" href="#services">Services</a><a class="m" href="#work">Projects</a><a class="m" href="#build">How we build</a><a class="m" href="#process">Process</a><a class="m" href="#contact">Contact</a>
+  <a class="btn" href="tel:+260969646110"><span>Call 0969 646 110</span><i aria-hidden="true"><svg><use href="#phone"/></svg></i></a>
+</div>
+
+<main id="main">
+<section class="hero" id="top" style="padding:0">
+  <img class="ph" src="photos/tower-crane.jpg" alt="Tower crane over a multi-storey concrete frame under construction" width="739" height="415" fetchpriority="high">
+  <div class="in wrap">
+    <span class="label">Building · Civil engineering · Renovation</span>
+    <h1>Engineered properly. <em>Built to last.</em></h1>
+    <p>Everand Engineering Solutions Limited designs, builds and manages construction projects with one accountable team, from the first site visit to the day we hand over the keys.</p>
+    <div class="cta">
+      <a class="btn" href="#contact"><span>Request a quote</span><i aria-hidden="true"><svg><use href="#arrow"/></svg></i></a>
+      <a class="btn ghost" href="#work"><span>View projects</span><i aria-hidden="true"><svg><use href="#arrow"/></svg></i></a>
+    </div>
+  </div>
+  <div class="strip"><div class="wrap">
+    <a href="tel:+260969646110"><svg class="i" aria-hidden="true"><use href="#phone"/></svg><div><b>Call</b><span>0969 646 110</span></div></a>
+    <a href="mailto:EVERANDENGINEERINGLTD@gmail.com"><svg class="i" aria-hidden="true"><use href="#mail"/></svg><div><b>Email</b><span>EVERANDENGINEERINGLTD@gmail.com</span></div></a>
+    <a href="https://wa.me/260969646110" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#chat"/></svg><div><b>WhatsApp</b><span>Message us for a site visit</span></div></a>
+  </div></div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head rv"><span class="label">What we do</span><h2>One contractor, from drawings to handover</h2><p>Design, structure and building under one contract, so you deal with one team and one point of contact for the whole job.</p></div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="head rv"><span class="label">Recent work</span><h2>See the difference we make</h2><p>Drag the handle, or focus a picture and use the arrow keys, to compare each stage before and after.</p></div>
+    <div class="grid2" id="pj"></div>
+  </div>
+</section>
+
+<section class="bp" id="build">
+  <div class="wrap">
+    <div class="txt rv">
+      <span class="label">From blueprint to building</span>
+      <h2>Every project, stage by stage</h2>
+      <p>Each build follows the same controlled sequence, signed off at every stage before the next begins.</p>
+      <ol class="stages" id="stages"></ol>
+    </div>
+    <div class="view rv" id="stage" style="--d:120ms">
+      <canvas id="scene" role="img" aria-label="Animated 3D model on a blueprint grid: a tower crane raises a building floor by floor, then the facade is glazed and the site is landscaped"></canvas>
+      <span class="corner" aria-hidden="true">Model · Stage <span id="sn">1</span> of 4</span>
+      <button class="pp" id="pp" aria-label="Pause animation"><svg class="i"><use href="#pause"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="head rv"><span class="label">How we work</span><h2>A clear plan before we break ground</h2><p>You get a costed quotation and programme up front, regular progress updates on site, and a final walk-through before handover.</p></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="txt rv">
+      <span class="label" style="color:#fdba74">Start your project</span>
+      <h2>Let's build it together</h2>
+      <p>Tell us what you want to build or repair. We will arrange a site visit and send you a written quotation.</p>
+      <div class="ways">
+        <a href="tel:+260969646110"><span class="ic"><svg class="i" aria-hidden="true"><use href="#phone"/></svg></span><div><b>Phone</b><span>0969 646 110</span></div></a>
+        <a href="mailto:EVERANDENGINEERINGLTD@gmail.com"><span class="ic"><svg class="i" aria-hidden="true"><use href="#mail"/></svg></span><div><b>Email</b><span>EVERANDENGINEERINGLTD@gmail.com</span></div></a>
+        <a href="https://wa.me/260969646110" target="_blank" rel="noopener"><span class="ic"><svg class="i" aria-hidden="true"><use href="#chat"/></svg></span><div><b>WhatsApp</b><span>Message 0969 646 110</span></div></a>
+      </div>
+    </div>
+    <form id="qf" novalidate class="rv" style="--d:120ms">
+      <h3>Request a quote</h3>
+      <div class="row">
+        <div class="f"><label for="qn">Your name <i aria-hidden="true">*</i></label><input id="qn" name="name" required autocomplete="name" aria-describedby="qn-e"><span class="err" id="qn-e">Enter your name so we know who to reply to.</span></div>
+        <div class="f"><label for="qp">Phone <i aria-hidden="true">*</i></label><input id="qp" name="phone" type="tel" required autocomplete="tel" inputmode="tel" aria-describedby="qp-e"><span class="err" id="qp-e">Enter a phone number we can call you back on.</span></div>
+      </div>
+      <div class="f"><label for="qt">Type of project</label><select id="qt" name="type">
+        <option>New building</option><option>Structural works</option><option>Roads and drainage</option><option>Renovation or repair</option><option>Design and estimates</option><option>Something else</option>
+      </select></div>
+      <div class="f"><label for="qm">Location and details <i aria-hidden="true">*</i></label><textarea id="qm" name="message" required aria-describedby="qm-h qm-e"></textarea><span class="help" id="qm-h">Where is the site, what do you need, and when would you like to start?</span><span class="err" id="qm-e">Tell us a little about the project.</span></div>
+      <div class="row">
+        <button class="btn" type="submit"><span>Send by email</span><i aria-hidden="true"><svg><use href="#mail"/></svg></i></button>
+        <button class="btn dark" type="button" id="wa"><span>Send by WhatsApp</span><i aria-hidden="true"><svg><use href="#chat"/></svg></i></button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#top" style="margin:0 0 14px"><svg width="36" height="36" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#ea580c"/><path d="M12 10h19v4.5H17v4.2h12v4.3H17v4.5h14V32H12z" fill="#0f172a"/></svg><span><b>EVERAND</b><small>Engineering Solutions Ltd</small></span></a>
+    <p>Building, civil engineering and renovation, delivered by one accountable team.</p></div>
+  <div><h4>Explore</h4><a href="#services">Services</a><br><a href="#work">Projects</a><br><a href="#build">How we build</a><br><a href="#contact">Contact</a></div>
+  <div><h4>Contact</h4><a href="tel:+260969646110">0969 646 110</a><br><a href="mailto:EVERANDENGINEERINGLTD@gmail.com" style="overflow-wrap:anywhere">EVERANDENGINEERINGLTD@gmail.com</a><br><a href="https://wa.me/260969646110" target="_blank" rel="noopener">WhatsApp</a></div>
+  <p class="base">© <span id="yr"></span> Everand Engineering Solutions Limited</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ic=(id,c='i')=>`<svg class="${c}" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+/* ---------- header + menu ---------- */
+const hdr=$('hdr'),solid=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',solid,{passive:true});solid();
+const menu=$('menu'),mb=$('mb');
+const setMenu=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';(o?$('mx'):mb).focus()};
+mb.addEventListener('click',()=>setMenu(true));$('mx').addEventListener('click',()=>setMenu(false));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
+const links=[...document.querySelectorAll('.nav a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['services','work','build','process','contact'].forEach(id=>spy.observe($(id)));
+
+/* ---------- content ---------- */
+const P={crane:['tower-crane.jpg','Tower crane over a multi-storey concrete frame under construction'],
+ slab:['slab-reinforcement.jpg','Site team checking reinforcement mesh on a suspended slab'],
+ draw:['drawings.jpg','Architectural drawings with drafting tools and a hard hat'],
+ model:['3d-model-view.jpg','3D model of a two-storey house with a timber-clad upper floor']};
+const img=(k,pos='center')=>`<img src="photos/${P[k][0]}" alt="${P[k][1]}" loading="lazy" style="object-position:${pos}">`;
+
+$('svc').innerHTML=[
+ ['crane','Building construction','crane',['Offices and commercial blocks','Multi-storey concrete frames','Warehouses and workshops']],
+ ['slab','Structural works','beam',['Foundations and suspended slabs','Reinforced concrete frames','Retaining walls']],
+ ['draw','Design and estimates','ruler',['Architectural and structural drawings','Bills of quantities','Itemised quotations']],
+ ['model','Residential','home',['Houses and extensions','Flats and townhouses','3D design before you build']]
+].map(([k,t,i,l],n)=>`<article class="rv" style="--d:${n*60}ms"><figure>${img(k)}</figure><div class="bd"><span class="ic">${ic(i)}</span><h3>${t}</h3><ul>${l.map(x=>`<li>${ic('check')}${x}</li>`).join('')}</ul></div></article>`).join('');
+
+$('pj').innerHTML=[
+ {k:'Design',t:'From drawings to 3D model',d:'Plans worked up on the drawing board, then modelled in 3D so you can see the building before anything is built.',b:img('draw'),a:img('model','center 60%')},
+ {k:'Structure',t:'From slab reinforcement to frame',d:'Reinforcement fixed and checked across the suspended slab, then the concrete frame rising floor by floor under the crane.',b:img('slab'),a:img('crane','center 70%')}
+].map((p,n)=>`<article class="pc rv" style="--d:${n*80}ms">
+ <div class="ba"><div>${p.a}</div><div class="bf">${p.b}</div><div class="hd"></div><div class="kn">${ic('drag')}</div>
+ <span class="tag l">Before</span><span class="tag r">After</span>
+ <input type="range" min="0" max="100" value="50" aria-label="${p.t}: compare before and after" aria-valuetext="50% before"></div>
+ <div class="meta"><h3>${p.t}</h3><span class="label">${p.k}</span></div><p>${p.d}</p></article>`).join('');
+document.querySelectorAll('.ba input').forEach(r=>r.addEventListener('input',()=>{r.parentElement.style.setProperty('--p',r.value+'%');r.setAttribute('aria-valuetext',r.value+'% before')}));
+
+const ST=[['Groundworks','Setting out, excavation and the foundation slab.'],['Structure','Columns and slabs cast floor by floor, lifted by crane.'],['Envelope','Glazing, roof and parapet close the building in.'],['Handover','External works, landscaping and final inspection.']];
+$('stages').innerHTML=ST.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+$('steps').innerHTML=[['Site visit and brief','We visit the site, listen to what you need and check access, ground conditions and services.'],
+ ['Design and quotation','Drawings, measured quantities and a written, itemised quotation with a programme.'],
+ ['Construction','Our supervised team builds to plan, with regular progress updates and site photos.'],
+ ['Handover','A final walk-through with you, every snag closed out, and the keys handed over.']]
+ .map(([t,d],i)=>`<li class="rv" style="--d:${i*80}ms"><span class="n">${i+1}</span><h3>${t}</h3><p>${d}</p></li>`).join('');
+$('yr').textContent=new Date().getFullYear();
+
+/* ---------- scroll reveal ---------- */
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>RM?el.classList.add('in'):rv.observe(el));
+
+/* ---------- form ---------- */
+const E='EVERANDENGINEERINGLTD@gmail.com',st=$('status'),req=['qn','qp','qm'];
+const check=()=>{let first=null;req.forEach(id=>{const el=$(id),bad=!el.value.trim(),f=el.closest('.f');if(bad){f.dataset.err='';el.setAttribute('aria-invalid','true');first??=el}else{delete f.dataset.err;el.removeAttribute('aria-invalid')}});if(first){first.focus();st.textContent='Please fill in the highlighted fields.'}return !first};
+req.forEach(id=>$(id).addEventListener('blur',()=>{const el=$(id);if(el.value.trim()){delete el.closest('.f').dataset.err;el.removeAttribute('aria-invalid')}}));
+const body=()=>`Name: ${$('qn').value}\nPhone: ${$('qp').value}\nProject: ${$('qt').value}\n\n${$('qm').value}`;
+const go=(href,blank)=>{const a=document.createElement('a');a.href=href;if(blank){a.target='_blank';a.rel='noopener'}a.click()};
+$('qf').addEventListener('submit',e=>{e.preventDefault();if(!check())return;
+ go(`mailto:${E}?subject=${encodeURIComponent('Quote request: '+$('qt').value)}&body=${encodeURIComponent(body())}`);
+ st.textContent=`Your email app should open with the request ready to send. If it doesn't, email ${E} or call 0969 646 110.`});
+$('wa').addEventListener('click',()=>{if(!check())return;
+ go('https://wa.me/260969646110?text='+encodeURIComponent('Quote request\n'+body()),true);
+ st.textContent='WhatsApp should open with your message ready to send.'});
+
+/* ---------- 3D blueprint model ---------- */
+const stage=$('stage'),cv=$('scene');
+if(!window.THREE){document.querySelector('.bp').classList.add('no3d')}else{
+const T3=THREE,R=new T3.WebGLRenderer({canvas:cv,antialias:true});
+R.setClearColor(0x0b1d36);R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;
+const S=new T3.Scene(),cam=new T3.PerspectiveCamera(34,4/3,.1,300);
+S.fog=new T3.Fog(0x0b1d36,60,120);
+S.add(new T3.HemisphereLight(0xdbe8ff,0x0d2340,.75));
+const sun=new T3.DirectionalLight(0xffffff,.95);sun.position.set(18,26,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,far:90});S.add(sun);
+const M=(c,o={})=>new T3.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
+const box=(w,h,d,m,x=0,y=0,z=0,base=false)=>{const g=new T3.BoxGeometry(w,h,d);if(base)g.translate(0,h/2,0);const b=new T3.Mesh(g,m);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;return b};
+const add=(...o)=>{o.forEach(x=>S.add(x));return o[0]};
+const ground=new T3.Mesh(new T3.PlaneGeometry(200,200),M(0x0f2a4c,{roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;add(ground);
+const grid=new T3.GridHelper(80,40,0x5b8cc7,0x24507f);grid.position.y=.02;grid.material.transparent=true;grid.material.opacity=.55;add(grid);
+add(box(18,.05,14,M(0x2a4466),0,.03,0));
+const pave=add(box(18,.08,14,M(0xb9c2cc),0,.05,0));
+const conc=M(0xe6e8ea),col=M(0xc9ccd0),orng=M(0xea580c,{roughness:.5}),dark=M(0x1f2937),acc=M(0x0f172a);
+const W=8,D=6,H=2.6,F=6,B=.5;
+const found=add(box(W+1,B,D+1,conc,0,0,0,true));
+const floors=[],xs=[-W/2+.2,-W/6,W/6,W/2-.2],zs=[-D/2+.2,D/2-.2];
+for(let i=0;i<F;i++){
+ const y=B+i*H,cols=[];
+ for(const x of xs)for(const z of zs)cols.push(add(box(.3,H,.3,col,x,y,z,true)));
+ for(const x of[-W/2+.2,W/2-.2])cols.push(add(box(.3,H,.3,col,x,y,0,true)));
+ const slab=add(box(W+.4,.3,D+.4,conc,0,y+H,0));
+ const gm=M(0x7fb2e0,{transparent:true,opacity:0,roughness:.1,metalness:.5,emissive:0xffc285,emissiveIntensity:0});
+ const gl=[box(W,H-.3,.05,gm,0,y+H/2,D/2),box(W,H-.3,.05,gm,0,y+H/2,-D/2),box(.05,H-.3,D,gm,W/2,y+H/2,0),box(.05,H-.3,D,gm,-W/2,y+H/2,0)];
+ gl.forEach(g=>{g.castShadow=false;add(g)});
+ floors.push({y,cols,slab,gm,gl});
+}
+const roof=new T3.Group();
+roof.add(box(W+.4,.5,.2,acc,0,.25,D/2+.1),box(W+.4,.5,.2,acc,0,.25,-D/2-.1),box(.2,.5,D+.4,acc,W/2+.1,.25,0),box(.2,.5,D+.4,acc,-W/2-.1,.25,0),box(2,1,1.4,M(0x8d949a),1.5,.5,0));
+roof.position.y=B+F*H+.15;add(roof);
+const CX=-8,CZ=-5,CH=26;
+add(box(2.4,.6,2.4,conc,CX,0,CZ,true),box(.7,CH,.7,orng,CX,.6,CZ,true));
+for(let y=1;y<CH;y+=1.6)add(box(.8,.08,.8,dark,CX,y,CZ));
+const jib=new T3.Group();jib.position.set(CX,CH+.6,CZ);add(jib);
+jib.add(box(18,.5,.5,orng,5,0,0),box(1.6,1.2,1.2,conc,-3.6,-.3,0),box(1.2,1,1,M(0xf2efe8),.9,-.9,0),box(.3,2.4,.3,orng,0,1.2,0));
+const beacon=new T3.Mesh(new T3.SphereGeometry(.18,10,8),new T3.MeshBasicMaterial({color:0xff3b2a}));beacon.position.set(0,2.5,0);jib.add(beacon);
+const A0=Math.atan2(CZ,-CX),R0=Math.hypot(CX,CZ);
+const trolley=add(box(.8,.3,.6,dark)),cable=add(box(.05,1,.05,dark)),hook=add(box(.4,.4,.4,orng)),load=add(box(2.4,.25,1,M(0x9a7a55)));
+add(box(3,1.4,1.4,M(0xf2efe8),9,0,-4,true),box(3,1.4,1.4,M(0xea580c),9,1.4,-4,true),box(2,.6,1.2,M(0x9a7a55),-9,0,3,true),box(2,.6,1.2,M(0x9a7a55),-9,.6,3,true));
+const trees=[[-7,6],[7,6],[11,3],[-11,-1],[4,-9],[-3,9],[13,-6],[-13,7]].map(([x,z])=>{const g=new T3.Group();g.add(box(.25,1.4,.25,M(0x6b4a32),0,0,0,true));const c=new T3.Mesh(new T3.SphereGeometry(1,12,10),M(0x5f8f3e));c.position.y=1.9;c.castShadow=true;g.add(c);g.position.set(x,0,z);add(g);return g});
+
+const cl=x=>x<0?0:x>1?1:x,ez=x=>x*x*(3-2*x),sc=(o,s)=>{o.visible=s>.002;o.scale.set(1,Math.max(s,.002),1)},sa=(o,s)=>{o.visible=s>.002;o.scale.setScalar(Math.max(s,.002))};
+const TL=22,FS=1.6,G0=2,E0=G0+F*FS+.3,H0=E0+F*.55+.4;
+const spans=[[0,G0],[G0,E0],[E0,H0],[H0,TL-.6]],lis=[...$('stages').children],sn=$('sn');
+function pose(t){
+ sc(found,ez(cl(t/1.6)));
+ let hookY=CH-4,carry=false,sway=1;
+ floors.forEach((f,i)=>{
+  const t0=G0+i*FS,c=ez(cl((t-t0)/(FS/2))),s=ez(cl((t-t0-FS/2)/(FS/2)));
+  f.cols.forEach(o=>sc(o,c));
+  f.slab.visible=t>t0+FS/2-.3;f.slab.position.y=f.y+H+(1-s)*6;
+  if(t>t0+FS/2-.3&&t<t0+FS){hookY=f.slab.position.y+.4;sway=0}
+  if(t>t0&&t<t0+FS/2-.3){carry=true;hookY=Math.min(CH-3,f.y+H+6.4)}
+  const g=cl((t-E0-i*.55)/.5);f.gm.opacity=.7*ez(g);f.gl.forEach(o=>o.visible=g>0);
+  f.gm.emissiveIntensity=.5*ez(cl((t-H0-.3-((i*7)%F)*.15)/.4));
+ });
+ sa(roof,ez(cl((t-E0-F*.55)/.4)));
+ const h=ez(cl((t-H0)/1));pave.visible=h>0;pave.scale.set(Math.max(h,.002),1,Math.max(h,.002));
+ trees.forEach((g,i)=>sa(g,ez(cl((t-H0-.2-i*.1)/.6))));
+ const a=A0+sway*.35*Math.sin(t*.6);jib.rotation.y=a;
+ const tx=CX+R0*Math.cos(a),tz=CZ-R0*Math.sin(a),ty=CH+.2;
+ trolley.position.set(tx,ty,tz);hook.position.set(tx,hookY+.2,tz);
+ const len=ty-hookY-.4;cable.scale.y=Math.max(len,.01);cable.position.set(tx,hookY+.4+len/2,tz);
+ load.visible=carry;load.position.set(tx,hookY-.15,tz);
+ beacon.visible=Math.floor(t*1.5)%2===0;
+ spans.forEach(([a,b],i)=>{const p=cl((t-a)/(b-a)),on=t>=a&&t<b;lis[i].style.setProperty('--f',p*100+'%');lis[i].classList.toggle('on',on);if(on)sn.textContent=i+1});
+ cv.style.opacity=t>TL-.6?(TL-t)/.6:t<.3?t/.3:1;
+}
+function view(t){const w=cv.clientWidth,hh=cv.clientHeight;if(!w||!hh)return;const r=w<hh*1.1?64:54,ang=.7+t*.04;cam.position.set(Math.cos(ang)*r,15+Math.sin(t*.2)*1.5,Math.sin(ang)*r);cam.lookAt(0,10,0)}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+let tt=0,last=0,vis=false,paused=RM;
+const frame=()=>{pose(tt);view(tt);R.render(S,cam)};
+function loop(now){if(!vis||paused){last=0;return}if(last)tt=(tt+(now-last)/1000)%TL;last=now;frame();requestAnimationFrame(loop)}
+const kick=()=>{if(vis&&!paused){last=0;requestAnimationFrame(loop)}};
+const ro=new ResizeObserver(()=>{size();frame()});ro.observe(stage);
+const io=new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was)kick()});io.observe(stage);
+const pp=$('pp'),setPP=()=>{pp.setAttribute('aria-label',paused?'Play animation':'Pause animation');pp.innerHTML=ic(paused?'play':'pause')};
+pp.addEventListener('click',()=>{paused=!paused;setPP();kick()});
+if(RM)tt=TL-1.2;
+setPP();size();frame();
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
