@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Everand Engineering Solutions</title>
-<meta name="claude:search" content="Website for a construction and engineering company. It opens on a full-screen photo of a tower crane over a concrete frame with a bold condensed headline, then shows services as photo cards, before-and-after project sliders, a blueprint-blue 3D animation where a crane raises a building stage by stage with a synced timeline, a four-step process and a quote form that sends by email or WhatsApp. Swiss grid layout in slate grey with safety orange.">
+<meta name="claude:search" content="Website for a construction and engineering company. It opens on a full-screen photo of a tower crane over a concrete frame with a bold condensed headline, then shows services as photo cards, before-and-after project sliders, a blueprint-blue 3D animation where a crane raises a building stage by stage with a synced timeline, a four-step process and a quote form that sends by email or WhatsApp. Swiss grid layout in navy blue with gold, matching the company logo.">
+<link rel="icon" type="image/png" href="brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* ---------- design tokens (ui-ux-pro-max: Construction/Architecture) ---------- */
 :root{color-scheme:light dark;
---bg:light-dark(#f8fafc,#0b1220);--ink:light-dark(#0f172a,#e2e8f0);--body:light-dark(#334155,#cbd5e1);--mute:light-dark(#475569,#94a3b8);
+--bg:light-dark(#f8fafc,#081a40);--ink:light-dark(#0b1f4d,#e2e8f0);--body:light-dark(#334155,#cbd5e1);--mute:light-dark(#475569,#94a3b8);
 --card:light-dark(#ffffff,#111a2b);--line:light-dark(#e2e8f0,#1e293b);--soft:light-dark(#eef2f6,#0f1829);
---acc:#ea580c;--on-acc:#000;--acct:light-dark(#c2410c,#fb923c);
---slate:#0f172a;--night:#0b1220;--bp:#0d2340;--bpl:#5b8cc7;
+--acc:#e3a82b;--on-acc:#0b1f4d;--acct:light-dark(#8a6100,#f2c45a);
+--navy:#0b1f4d;--slate:#0b1f4d;--night:#081a40;--bp:#0d2340;--bpl:#5b8cc7;
 --disp:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--sans:"Source Sans 3",system-ui,sans-serif;
 --ease:cubic-bezier(.2,.7,.2,1);--t-fast:180ms;--t-med:320ms}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -50,10 +51,14 @@ svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .btn[disabled]{opacity:.5;cursor:progress}
 
 /* ---------- header ---------- */
-header{position:fixed;inset:0 0 auto;z-index:40;color:#fff;transition:background var(--t-med),box-shadow var(--t-med)}
-header.solid{background:#0b1220f2;backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff14}
+header{position:fixed;inset:0 0 auto;z-index:40;background:#fff;color:var(--navy);box-shadow:0 1px 0 #0b1f4d1a;transition:box-shadow var(--t-med)}
+header.solid{box-shadow:0 8px 28px -12px #0b1f4d59}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--navy) 0 30%,var(--acc) 30% 100%)}
 header .wrap{display:flex;align-items:center;gap:24px;height:76px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;margin-right:auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);margin-right:auto}
+.logo img{height:46px;width:auto}
+.flogo{display:inline-block;background:#fff;padding:14px 18px;margin-bottom:18px}
+.flogo img{width:220px;height:auto}
 .logo b{display:block;font:400 26px/1 var(--disp);letter-spacing:.04em}
 .logo small{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:3px}
 .nav{display:flex;gap:4px}
@@ -63,7 +68,8 @@ header .wrap{display:flex;align-items:center;gap:24px;height:76px}
 header .btn{min-height:46px}
 header .btn>span{padding:0 18px;font-size:13px}
 header .btn>i{width:46px}
-.mb{display:none;width:48px;height:48px;border:0;background:none;color:#fff;cursor:pointer;place-items:center}
+.mb{display:none;width:48px;height:48px;border:0;background:none;color:var(--navy);cursor:pointer;place-items:center}
+#menu .mb{color:#fff}
 @media(max-width:960px){.nav,header .btn{display:none}.mb{display:grid}}
 #menu{position:fixed;inset:0;z-index:50;background:var(--night);color:#fff;padding:96px 24px 32px;display:grid;align-content:start;gap:4px;opacity:0;visibility:hidden;transition:opacity var(--t-med),visibility var(--t-med)}
 #menu.open{opacity:1;visibility:visible}
@@ -75,18 +81,18 @@ header .btn>i{width:46px}
 .hero{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;color:#fff;background:var(--night);overflow:hidden}
 .hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform-origin:65% 25%;animation:kb 30s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.14) translate(-2%,1.5%)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0b1220f0 0,#0b1220b3 42%,#0b122033 75%),linear-gradient(#0b122099,#0b122000 30%,#0b122000 60%,#0b1220e6)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#081a40f0 0,#081a40b3 42%,#081a4033 75%),linear-gradient(#081a4099,#081a4000 30%,#081a4000 60%,#081a40e6)}
 .hero .in{position:relative;z-index:2;align-self:center;padding-top:110px;padding-bottom:48px;display:grid;gap:24px;justify-items:start;max-width:1240px;width:100%;margin:0 auto}
-.hero .label{color:#fdba74}
-.hero h1{color:#fff;font-size:clamp(60px,9vw,132px);line-height:.9;max-width:11ch;text-shadow:0 2px 24px #0b122080}
+.hero .label{color:#f2c45a}
+.hero h1{color:#fff;font-size:clamp(60px,9vw,132px);line-height:.9;max-width:11ch;text-shadow:0 2px 24px #081a4080}
 .hero h1 em{font-style:normal;color:var(--acc)}
 .hero p{max-width:34em;font-size:clamp(17px,1.5vw,19px);color:#e2e8f0}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
-.strip{position:relative;z-index:2;border-top:1px solid #ffffff26;background:#0b122099;backdrop-filter:blur(8px)}
+.strip{position:relative;z-index:2;border-top:1px solid #ffffff26;background:#081a4099;backdrop-filter:blur(8px)}
 .strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .strip a{display:flex;align-items:center;gap:14px;padding:20px 20px 20px 0;text-decoration:none;min-height:76px;transition:color var(--t-fast)}
 .strip a+a{padding-left:20px;border-left:1px solid #ffffff1f}
-.strip a:hover{color:#fdba74}
+.strip a:hover{color:#f2c45a}
 .strip svg{color:var(--acc)}
 .strip b{display:block;font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:4px}
 .strip span{font-weight:600;overflow-wrap:anywhere}
@@ -104,7 +110,7 @@ section{padding:clamp(72px,10vw,120px) 0}
 @media(max-width:1080px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}}
 .svc article{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
-.svc article:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px #0f172a59}
+.svc article:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px #0b1f4d59}
 .svc figure{margin:0;aspect-ratio:4/3;overflow:hidden;position:relative}
 .svc figure img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease)}
 .svc article:hover img{transform:scale(1.06)}
@@ -127,7 +133,7 @@ section{padding:clamp(72px,10vw,120px) 0}
 .ba .kn{position:absolute;top:50%;left:var(--p);width:52px;height:52px;transform:translate(-50%,-50%);background:var(--acc);color:#000;display:grid;place-items:center;pointer-events:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);transition:transform var(--t-fast)}
 .ba:active .kn{transform:translate(-50%,-50%) scale(1.08)}
 .ba .tag{position:absolute;top:14px;padding:6px 10px;font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
-.ba .tag.l{left:14px;background:#0f172ad9;color:#fff}.ba .tag.r{right:14px;background:#fff;color:#0f172a}
+.ba .tag.l{left:14px;background:#0b1f4dd9;color:#fff}.ba .tag.r{right:14px;background:#fff;color:#0b1f4d}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
 .ba:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:3px}
 .hint{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:28px}
@@ -137,14 +143,14 @@ section{padding:clamp(72px,10vw,120px) 0}
 .bp .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
 @media(max-width:960px){.bp .wrap{grid-template-columns:minmax(0,1fr)}}
 .bp h2{color:#fff}
-.bp .label{color:#fdba74}
+.bp .label{color:#f2c45a}
 .bp .txt{display:grid;gap:22px;align-content:start}
 .stages{display:grid;gap:0;margin-top:8px;counter-reset:s}
 .stages li{position:relative;padding:14px 0 14px 22px;border-left:2px solid #5b8cc740;transition:color var(--t-med)}
 .stages li::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--f,0%);background:var(--acc)}
 .stages b{display:block;color:#fff;font-size:18px}
 .stages span{font-size:15px;color:#9fb8d6}
-.stages li.on b{color:#fdba74}
+.stages li.on b{color:#f2c45a}
 .view{position:relative;aspect-ratio:4/3;min-height:340px;border:1px solid #5b8cc759;background:#0b1d36}
 .view::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px #0b1d36}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .5s}
@@ -171,7 +177,7 @@ section{padding:clamp(72px,10vw,120px) 0}
 .ways{display:grid;margin-top:12px}
 .ways a{display:flex;align-items:center;gap:16px;padding:18px 0;border-top:1px solid #ffffff1f;text-decoration:none;min-height:64px}
 .ways a:last-child{border-bottom:1px solid #ffffff1f}
-.ways a:hover span{color:#fdba74}
+.ways a:hover span{color:#f2c45a}
 .ways .ic{width:44px;height:44px;display:grid;place-items:center;background:#ffffff0f;color:var(--acc)}
 .ways b{display:block;font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:5px}
 .ways span{font-size:clamp(17px,1.8vw,20px);font-weight:600;color:#fff;overflow-wrap:anywhere;transition:color var(--t-fast)}
@@ -181,7 +187,7 @@ form h3{font:400 34px/1 var(--disp);letter-spacing:.02em}
 .f label{font-weight:700;font-size:15px;color:var(--ink)}
 .f label i{color:var(--acct);font-style:normal}
 input,select,textarea{font:16px/1.4 var(--sans);padding:12px 14px;border:1.5px solid light-dark(#cbd5e1,#334155);border-radius:0;background:var(--bg);color:var(--ink);min-height:50px;width:100%;transition:border-color var(--t-fast)}
-input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px #ea580c40}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px #e3a82b40}
 textarea{min-height:130px;resize:vertical}
 .f[data-err] input,.f[data-err] textarea{border-color:#dc2626}
 .err{font-size:14px;color:light-dark(#b91c1c,#f87171);display:none;align-items:center;gap:6px}
@@ -189,13 +195,13 @@ textarea{min-height:130px;resize:vertical}
 .help{font-size:14px;color:var(--mute)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
 .row .btn>span{padding:0 16px}
-#status{padding:14px 16px;background:light-dark(#fff7ed,#1f1309);border-left:4px solid var(--acc);font-size:15px;color:var(--ink)}
+#status{padding:14px 16px;background:light-dark(#fdf6e3,#1d1a0c);border-left:4px solid var(--acc);font-size:15px;color:var(--ink)}
 #status:empty{display:none}
-footer{background:#060b14;color:#94a3b8;padding:48px 0 28px;font-size:15px}
+footer{background:#06122e;color:#94a3b8;padding:48px 0 28px;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr);gap:32px}
 footer h4{margin:0 0 12px;color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 footer a{text-decoration:none;display:inline-block;padding:4px 0}
-footer a:hover{color:#fdba74}
+footer a:hover{color:#f2c45a}
 footer .base{grid-column:1/-1;border-top:1px solid #ffffff14;padding-top:20px;font-size:14px}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 
@@ -227,7 +233,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #ffffff14;padding-top:20px;fo
 
 <header id="hdr"><div class="wrap">
   <a class="logo" href="#top" aria-label="Everand Engineering Solutions Limited, home">
-    <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#ea580c"/><path d="M12 10h19v4.5H17v4.2h12v4.3H17v4.5h14V32H12z" fill="#0f172a"/></svg>
+    <img src="brand/mark.png" alt="" width="90" height="46">
     <span><b>EVERAND</b><small>Engineering Solutions Ltd</small></span>
   </a>
   <nav class="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Projects</a><a href="#build">How we build</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
@@ -245,7 +251,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #ffffff14;padding-top:20px;fo
 <section class="hero" id="top" style="padding:0">
   <img class="ph" src="photos/tower-crane.jpg" alt="Tower crane over a multi-storey concrete frame under construction" width="739" height="415" fetchpriority="high">
   <div class="in wrap">
-    <span class="label">Building · Civil engineering · Renovation</span>
+    <span class="label">Build · Innovate · Deliver</span>
     <h1>Engineered properly. <em>Built to last.</em></h1>
     <p>Everand Engineering Solutions Limited designs, builds and manages construction projects with one accountable team, from the first site visit to the day we hand over the keys.</p>
     <div class="cta">
@@ -300,7 +306,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #ffffff14;padding-top:20px;fo
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="txt rv">
-      <span class="label" style="color:#fdba74">Start your project</span>
+      <span class="label" style="color:#f2c45a">Start your project</span>
       <h2>Let's build it together</h2>
       <p>Tell us what you want to build or repair. We will arrange a site visit and send you a written quotation.</p>
       <div class="ways">
@@ -330,7 +336,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #ffffff14;padding-top:20px;fo
 </main>
 
 <footer><div class="wrap">
-  <div><a class="logo" href="#top" style="margin:0 0 14px"><svg width="36" height="36" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#ea580c"/><path d="M12 10h19v4.5H17v4.2h12v4.3H17v4.5h14V32H12z" fill="#0f172a"/></svg><span><b>EVERAND</b><small>Engineering Solutions Ltd</small></span></a>
+  <div><a class="flogo" href="#top" aria-label="Everand Engineering Solutions Limited, back to top"><img src="brand/logo.png" alt="Everand Engineering Solutions Limited: Build, Innovate, Deliver" width="560" height="343" loading="lazy"></a>
     <p>Building, civil engineering and renovation, delivered by one accountable team.</p></div>
   <div><h4>Explore</h4><a href="#services">Services</a><br><a href="#work">Projects</a><br><a href="#build">How we build</a><br><a href="#contact">Contact</a></div>
   <div><h4>Contact</h4><a href="tel:+260969646110">0969 646 110</a><br><a href="mailto:EVERANDENGINEERINGLTD@gmail.com" style="overflow-wrap:anywhere">EVERANDENGINEERINGLTD@gmail.com</a><br><a href="https://wa.me/260969646110" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -421,7 +427,7 @@ const ground=new T3.Mesh(new T3.PlaneGeometry(200,200),M(0x0f2a4c,{roughness:1})
 const grid=new T3.GridHelper(80,40,0x5b8cc7,0x24507f);grid.position.y=.02;grid.material.transparent=true;grid.material.opacity=.55;add(grid);
 add(box(18,.05,14,M(0x2a4466),0,.03,0));
 const pave=add(box(18,.08,14,M(0xb9c2cc),0,.05,0));
-const conc=M(0xe6e8ea),col=M(0xc9ccd0),orng=M(0xea580c,{roughness:.5}),dark=M(0x1f2937),acc=M(0x0f172a);
+const conc=M(0xe6e8ea),col=M(0xc9ccd0),orng=M(0xe3a82b,{roughness:.5}),dark=M(0x1f2937),acc=M(0x0f172a);
 const W=8,D=6,H=2.6,F=6,B=.5;
 const found=add(box(W+1,B,D+1,conc,0,0,0,true));
 const floors=[],xs=[-W/2+.2,-W/6,W/6,W/2-.2],zs=[-D/2+.2,D/2-.2];
@@ -446,7 +452,7 @@ jib.add(box(18,.5,.5,orng,5,0,0),box(1.6,1.2,1.2,conc,-3.6,-.3,0),box(1.2,1,1,M(
 const beacon=new T3.Mesh(new T3.SphereGeometry(.18,10,8),new T3.MeshBasicMaterial({color:0xff3b2a}));beacon.position.set(0,2.5,0);jib.add(beacon);
 const A0=Math.atan2(CZ,-CX),R0=Math.hypot(CX,CZ);
 const trolley=add(box(.8,.3,.6,dark)),cable=add(box(.05,1,.05,dark)),hook=add(box(.4,.4,.4,orng)),load=add(box(2.4,.25,1,M(0x9a7a55)));
-add(box(3,1.4,1.4,M(0xf2efe8),9,0,-4,true),box(3,1.4,1.4,M(0xea580c),9,1.4,-4,true),box(2,.6,1.2,M(0x9a7a55),-9,0,3,true),box(2,.6,1.2,M(0x9a7a55),-9,.6,3,true));
+add(box(3,1.4,1.4,M(0xf2efe8),9,0,-4,true),box(3,1.4,1.4,M(0xe3a82b),9,1.4,-4,true),box(2,.6,1.2,M(0x9a7a55),-9,0,3,true),box(2,.6,1.2,M(0x9a7a55),-9,.6,3,true));
 const trees=[[-7,6],[7,6],[11,3],[-11,-1],[4,-9],[-3,9],[13,-6],[-13,7]].map(([x,z])=>{const g=new T3.Group();g.add(box(.25,1.4,.25,M(0x6b4a32),0,0,0,true));const c=new T3.Mesh(new T3.SphereGeometry(1,12,10),M(0x5f8f3e));c.position.y=1.9;c.castShadow=true;g.add(c);g.position.set(x,0,z);add(g);return g});
 
 const cl=x=>x<0?0:x>1?1:x,ez=x=>x*x*(3-2*x),sc=(o,s)=>{o.visible=s>.002;o.scale.set(1,Math.max(s,.002),1)},sa=(o,s)=>{o.visible=s>.002;o.scale.setScalar(Math.max(s,.002))};
